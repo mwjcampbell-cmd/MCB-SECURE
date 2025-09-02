@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Matty Campbell Building</title>
+  <meta name="theme-color" content="#000000" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <h1>Matty Campbell Building</h1>
+  <div style="padding:8px;text-align:center;"><button id="syncBtn" class="btn">Sync</button></div>
+</header>
+
+<main>
+  <!-- Home -->
+  <section id="home" class="active">
+    <h2>Dashboard</h2>
+    <h3>Upcoming Events</h3>
+    <div id="homeEvents"></div>
+    <h3>Recent Work Logs</h3>
+    <div id="homeLogs"></div>
+    <h3>Pending Materials</h3>
+    <div id="homeMaterials"></div>
+  </section>
+
+  <!-- Work Log -->
+  <section id="work">
+    <h2>Work Log</h2>
+    <div class="panel">
+      <label for="logDate">Date</label>
+      <input type="date" id="logDate" />
+      <label for="logSite">Job Site</label>
+      <select id="logSite"></select>
+      <label>Tasks</label>
+      <div id="taskRows"></div>
+      <button class="btn ghost" onclick="addTaskRow()">+ Add Task Row</button>
+      <label for="logNotes">Notes</label>
+      <textarea id="logNotes" placeholder="Notes (optional)"></textarea>
+      <div class="row">
+        <button id="saveLogBtn" class="btn primary">Add Log</button>
+        <button id="cancelLogBtn" class="btn" style="display:none;">Cancel Edit</button>
+      </div>
+    </div>
+    <div id="logsList"></div>
+  </section>
+
+  <!-- Tasks -->
+  <section id="tasks">
+    <h2>Tasks</h2>
+    <div class="panel">
+      <input type="hidden" id="editTaskIndex" />
+      <label for="newTask">New Task</label>
+      <input id="newTask" placeholder="e.g. Framing, Gib, Painting" />
+      <div class="row">
+        <button id="addTaskBtn" class="btn primary">Add Task</button>
+        <button id="updateTaskBtn" class="btn primary" style="display:none;">Update Task</button>
+        <button id="cancelTaskBtn" class="btn" style="display:none;">Cancel</button>
+      </div>
+    </div>
+    <div id="tasksList"></div>
+  </section>
+
+  <!-- Minimal other pages to keep structure (omitted detailed forms for brevity) -->
+  <section id="calendar"><h2>Calendar</h2><p>Coming soon</p></section>
+  <section id="materials"><h2>Materials</h2><p>Coming soon</p></section>
+  <section id="cutting"><h2>Cutting List</h2><p>Coming soon</p></section>
+  <section id="reports"><h2>Reports</h2><p>Coming soon</p></section>
+  <section id="settings"><h2>Settings</h2><p>Coming soon</p></section>
+</main>
+
+<nav class="mobile-nav">
+  <div class="bottom-menu">
+    <button id="menuBtn" aria-haspopup="true" aria-expanded="false">☰ Menu</button>
+  </div>
+  <div id="menuDropdown" class="menu-dropdown" aria-hidden="true">
+    <button onclick="show('home'); toggleMenu(false)">Home</button>
+    <button onclick="show('work'); toggleMenu(false)">Work Log</button>
+    <button onclick="show('tasks'); toggleMenu(false)">Tasks</button>
+    <button onclick="show('calendar'); toggleMenu(false)">Calendar</button>
+    <button onclick="show('materials'); toggleMenu(false)">Materials</button>
+    <button onclick="show('cutting'); toggleMenu(false)">Cutting List</button>
+    <button onclick="show('reports'); toggleMenu(false)">Reports</button>
+    <button onclick="show('settings'); toggleMenu(false)">Settings</button>
+  </div>
+<button onclick="logout()">Logout</button>
+</nav>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
